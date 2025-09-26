@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Green Side Up Contracting - Award-winning deck and landscape construction in Toronto and York Region">
+    <title>Green Side Up Contracting | Toronto Landscaping & Deck Contractors</title>
+    <style>
+        :root {
+            --primary: #000000;  /* Dark blue */
+            --secondary: #298844; /* Green */
+            --accent: #ffffff;   /* White accent */
+            --light: #f8f9fa;
+            --dark: #333333;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+        header {
+            background: var(--primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-light);
+        }
+        .logo span {
+            color: var(--secondary);
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--secondary);
+        }
+        .hero {
+            background: linear-gradient(rgba(53,54,146,0.8), rgba(53,54,146,0.8)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 6rem 0;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        .btn:hover {
+            background: #237a38;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(41,136,68,0.3);
+        }
+        section {
+            padding: 4rem 0;
+        }
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            color: var(--primary);
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        .about-img {
+            display: block;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .service-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--secondary);
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .contact-block {
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        .contact-info {
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+        }
+        .contact-info p {
+            margin-bottom: 0.8rem;
+        }
+        .map {
+            height: 400px;
+            margin: 2rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        footer {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 3rem 0 1rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-section p {
+            margin-bottom: 0.8rem;
+            opacity: 0.8;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                margin-top: 1.5rem;
+                gap: 1rem;
+            }
+            .hero {
+                padding: 4rem 0;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">Green Side <span>Up</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Award-Winning Landscape & Deck Construction</h2>
+            <p>Serving Toronto and York Region with exceptional craftsmanship for 25 years</p>
+            <a href="tel:9053927123" class="btn">Get a Free Estimate</a>
+        </div>
+    </section>
+
+    <section class="container">
+<h1>The Complete Guide to Commercial Snow Removal</h1>
+
+    <p>During the harsh winter months, maintaining a safe and accessible commercial property is crucial. Professional <a href="https://greensideupcontracting.com/commercial-snow-removal/" title="commercial snow removal">commercial snow removal</a> services help businesses in Toronto and surrounding areas prevent accidents, reduce liability, and ensure uninterrupted operations. Greenside Up Contracting specializes in efficient and reliable snow removal solutions, providing a comprehensive approach to keeping commercial properties safe and functional. This article explores the importance, services, benefits, and considerations for choosing a trusted commercial snow removal provider.</p>
+        <img src="https://greensideupcontracting.com/wp-content/uploads/2024/06/custom-deck.webp" alt="Landscaping project" class="about-img">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+             </div>
+<h2>Why Commercial Snow Removal is Essential</h2>
+    <p>Snow and ice accumulation can pose serious hazards to employees, clients, and visitors. Slippery surfaces increase the risk of accidents and injuries, which can lead to legal claims and financial liabilities. Timely and effective snow removal ensures that your commercial property remains accessible and compliant with municipal regulations throughout the winter season.</p>
+
+    <h3>Safety and Legal Responsibility</h3>
+    <p>Business owners are legally responsible for maintaining safe premises. Failure to clear snow and ice can result in injuries, lawsuits, and fines. Hiring professional snow removal services ensures that sidewalks, parking lots, entrances, and pathways are promptly cleared and treated, minimizing liability risks.</p>
+
+    <h3>Operational Continuity</h3>
+    <p>Heavy snowfall can disrupt daily operations, affecting employee attendance, customer access, and deliveries. Professional commercial snow removal ensures that your property remains accessible, allowing business activities to continue without interruption despite severe weather conditions.</p>
+
+    <h3>Professional Image</h3>
+    <p>Maintaining a clean and safe property during winter reflects professionalism and care. Prompt snow removal enhances the business’s reputation, demonstrating a commitment to safety and customer service to clients, visitors, and employees.</p>
+
+    <h2>Services Provided by Commercial Snow Removal Companies</h2>
+    <p>Commercial snow removal companies offer a range of services tailored to meet the needs of different types of properties, including offices, retail centers, warehouses, and industrial facilities. These services ensure comprehensive snow management and safety throughout the winter.</p>
+
+    <h3>Parking Lot Clearing</h3>
+    <p>Parking lots are one of the most critical areas for snow removal. Professional contractors use commercial-grade equipment to efficiently clear snow and apply ice-melt products, ensuring safe vehicle access and preventing accidents.</p>
+
+    <h3>Sidewalk and Entrance Maintenance</h3>
+    <p>Sidewalks, ramps, and building entrances are cleared to provide safe pedestrian access. Applying sand or ice-melt helps prevent slips, ensuring that employees, clients, and visitors can navigate safely.</p>
+
+    <h3>Roof Snow Removal</h3>
+    <p>Snow accumulation on commercial roofs can compromise structural integrity, leading to leaks or collapse. Expert snow removal contractors remove excess snow from roofs safely, preventing potential damage and costly repairs.</p>
+
+    <h3>Emergency and On-Call Services</h3>
+    <p>Many snow removal companies provide emergency services and on-call response for unexpected snowstorms. This guarantees that commercial properties remain safe and operational during sudden or heavy snowfall events.</p>
+
+    <h2>Benefits of Hiring Professional Commercial Snow Removal</h2>
+    <p>Engaging a professional service offers numerous advantages compared to managing snow removal in-house. Experience, specialized equipment, and efficient planning provide superior safety and convenience for commercial property owners.</p>
+
+    <h3>Expertise and Experience</h3>
+    <p>Professional snow removal teams are trained to handle diverse winter conditions safely and effectively. They understand the most efficient methods for clearing snow, managing ice, and minimizing hazards.</p>
+
+    <h3>Advanced Equipment</h3>
+    <p>Commercial snow removal companies utilize professional-grade plows, snow blowers, and spreaders. This equipment allows for fast and thorough snow clearance, covering large areas efficiently and reducing downtime for business operations.</p>
+
+    <h3>Time and Cost Efficiency</h3>
+    <p>Hiring experts saves time and labor costs. Businesses avoid purchasing and maintaining expensive equipment while ensuring timely snow removal that prevents operational delays and potential liability claims.</p>
+
+    <h3>Customized Snow Management Plans</h3>
+    <p>Professional contractors assess each property and develop a customized snow management plan. This includes prioritizing critical areas, scheduling regular snow removal, and applying ice-melt solutions to maintain safety and accessibility.</p>
+
+    <h2>Factors to Consider When Choosing a Snow Removal Company</h2>
+    <p>Selecting the right commercial snow removal company ensures reliable service, high-quality results, and long-term satisfaction. Consider these key factors when making your choice.</p>
+
+    <h3>Experience and Reputation</h3>
+    <p>Look for a company with extensive experience serving commercial clients. Reviews, testimonials, and references provide insight into reliability, professionalism, and overall client satisfaction.</p>
+
+    <h3>Equipment and Resources</h3>
+    <p>Ensure the company uses modern, professional-grade equipment capable of handling the size and complexity of your property. Adequate resources guarantee timely and effective snow removal.</p>
+
+    <h3>Service Flexibility</h3>
+    <p>Choose a company offering flexible scheduling, emergency response, and on-demand services. This ensures your business remains safe and operational during unexpected or heavy snowfall events.</p>
+
+    <h3>Insurance and Liability Coverage</h3>
+    <p>Verify that the company carries proper insurance coverage. This protects your property in case of accidents or damage during snow removal and demonstrates a commitment to professionalism and safety.</p>
+
+    <h2>Environmental Considerations</h2>
+    <p>Modern snow removal practices also consider environmental impact. Using eco-friendly ice-melt products, managing salt runoff, and proper snow disposal reduce negative effects on landscaping, water systems, and the surrounding environment.</p>
+
+    <h3>Eco-Friendly Ice Management</h3>
+    <p>Environmentally safe ice-melt products prevent harm to plants, pavement, and vehicles while maintaining safety and traction. This approach supports sustainable property management without compromising effectiveness.</p>
+
+    <h3>Responsible Snow Disposal</h3>
+    <p>Professional contractors manage snow disposal responsibly, avoiding areas where melting snow could cause flooding or environmental damage. Proper disposal ensures compliance with local regulations and preserves surrounding ecosystems.</p>
+
+    <h2>Conclusion</h2>
+    <p>Hiring professional <strong>commercial snow removal</strong> services is essential for maintaining safety, accessibility, and uninterrupted operations during winter months. Greenside Up Contracting provides comprehensive solutions, including parking lot clearing, sidewalk maintenance, roof snow removal, and emergency response. With skilled teams, advanced equipment, and customized snow management plans, professional snow removal services protect employees, clients, and visitors while ensuring your commercial property remains safe, functional, and compliant with regulations.</p>
+    </section>
+
+    <section id="services" class="container">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-tree"></i>
+                <h3>Landscaping Contractors</h3>
+                <p>Complete landscape design and installation services for residential and commercial properties.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-home"></i>
+                <h3>Deck Contractors</h3>
+                <p>Custom deck building with premium materials including Trex composite decking.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-leaf"></i>
+                <h3>Garden Design</h3>
+                <p>Beautiful, functional garden spaces tailored to your lifestyle and preferences.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-water"></i>
+                <h3>Outdoor Living Spaces</h3>
+                <p>Custom patios, pergolas, and outdoor kitchens to enhance your backyard.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-snowflake"></i>
+                <h3>Seasonal Maintenance</h3>
+                <p>Year-round care to keep your landscape looking its best in every season.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-award"></i>
+                <h3>TrexPro Platinum</h3>
+                <p>Authorized TrexPro Platinum Contractor for premium composite decking solutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>Contact Us</h2>
+        <div class="contact-block">
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem; color: var(--text-dark);">Ready to transform your outdoor space? Contact us today for a free consultation and estimate.</p>
+            <div class="contact-info" style="text-align: center;">
+                <p><strong>Phone:</strong> 905-392-7123</p>
+                <p><strong>Email:</strong> info@greensideupcontracting.com</p>
+                <p><strong>Address:</strong> 145 Wellington St W, Aurora, ON, Canada</p>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="tel:9053927123" class="btn">Call Now</a>
+            </div>
+        </div>
+        <div class="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d91835.67989390175!2d-79.43386508854981!3d44.00351667969433!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882ad15056412c43%3A0x7d9d58b0e621049d!2sGreen%20Side%20Up%20Contracting%20Inc!5e0!3m2!1sen!2s!4v1732934568882!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>Professional member of Landscape Ontario and authorized TrexPro Platinum Contractor with 25 years of experience.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Service Areas</h3>
+                    <p>Toronto</p>
+                    <p>Aurora</p>
+                    <p>York Region</p>
+                    <p>GTA</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Contact</h3>
+                    <p>905-392-7123</p>
+                    <p>info@greensideupcontracting.com</p>
+                    <p>145 Wellington St W</p>
+                    <p>Aurora, ON</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Green Side Up Contracting Inc. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
